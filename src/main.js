@@ -19,9 +19,22 @@ let renderer;
 try {
   renderer = new Renderer(canvas);
 } catch (err) {
+  // Show the REAL error, not a generic message, so any future issue is obvious.
+  const msg = (err && err.message) ? err.message : String(err);
+  const isWebGL = /WebGL2 is not supported/i.test(msg);
   document.body.innerHTML =
-    '<div style="color:#eee;font-family:sans-serif;padding:24px">' +
-    'WebGL2 is required for this visualization. Please use a modern browser.</div>';
+    '<div style="color:#eee;font-family:sans-serif;padding:24px;max-width:640px">' +
+    '<h2 style="color:#ff6b6b;margin:0 0 8px">This visualization could not start</h2>' +
+    '<p style="line-height:1.5">' +
+    (isWebGL
+      ? 'Your browser does not support WebGL2. Please use a recent version of ' +
+        'Chrome, Safari, Firefox or Edge (WebGL2 is required for this GPU-based ' +
+        'visualization).'
+      : 'An error occurred while starting the renderer:<br><br>' +
+        '<code style="color:#ffd479;word-break:break-word">' +
+        msg.replace(/</g, '&lt;') +
+        '</code>') +
+    '</p></div>';
   console.error(err);
   throw err;
 }
