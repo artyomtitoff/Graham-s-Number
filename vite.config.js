@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite';
 
-// Base path matches the GitHub Pages project site: /Graham-s-Number/
+// Relative base ('./') makes the built site portable: it resolves correctly on
+// Netlify (root), GitHub Pages (project subpath), or any static host, and even
+// when opened from the filesystem. No host-specific path is hard-coded.
 export default defineConfig({
-  base: '/Graham-s-Number/',
+  base: './',
   build: {
     outDir: 'dist',
     target: 'es2020',
