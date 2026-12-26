@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA-style fallback so any path serves index.html (not strictly needed for
+# this single-page app, but keeps deep links working).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

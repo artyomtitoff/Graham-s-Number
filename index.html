@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#08080c" />
+  <meta
+    name="description"
+    content="GRAHAM'S NUMBER — Infinite Scale Explorer. Zoom through an enormous G×G tile grid from single tiles to the entire grid."
+  />
+  <title>GRAHAM'S NUMBER — Infinite Scale Explorer</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="grid"></canvas>
+
+  <!-- Top bar: title + live scale indicator -->
+  <header class="topbar">
+    <div class="title">GRAHAM&#8217;S NUMBER</div>
+    <div class="scale" id="scale">
+      <div class="scale-row">
+        <span class="scale-label">VISIBLE</span>
+        <span class="scale-value strong" id="scaleVisible">2 × 2 tiles</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-label">TILES / PX</span>
+        <span class="scale-value" id="scalePerPx">&#8776; 0.002</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-label">ZOOM</span>
+        <span class="scale-value" id="scaleZoom">0%</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-label">SCALE</span>
+        <span class="scale-value" id="scaleReadable">2</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-grid symbolic badge -->
+  <div class="fullgrid-badge" id="fullgridBadge" hidden>
+    <div class="fullgrid-title">G × G &#8212; FULL GRID</div>
+    <div class="fullgrid-sub">Graham&#8217;s Number</div>
+  </div>
+
+  <!-- Bottom controls -->
+  <footer class="controls">
+    <div class="zoom-controls">
+      <button id="zoomOut" class="btn btn-icon" aria-label="Zoom out" type="button">&#8722;</button>
+      <input
+        id="zoomSlider"
+        class="slider"
+        type="range"
+        min="0"
+        max="1000"
+        value="0"
+        aria-label="Zoom level"
+      />
+      <button id="zoomIn" class="btn btn-icon" aria-label="Zoom in" type="button">&#65291;</button>
+    </div>
+
+    <div class="action-controls">
+      <button id="fitBtn" class="btn btn-text" type="button">Fit Grid</button>
+      <button id="resetBtn" class="btn btn-text" type="button">Reset</button>
+      <button id="fsBtn" class="btn btn-text" type="button">Fullscreen</button>
+    </div>
+
+    <div class="palette-selector" id="paletteSelector" role="group" aria-label="Color palette"></div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
