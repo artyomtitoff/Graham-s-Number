@@ -36,11 +36,19 @@ int colorIndex(vec2 tile) {
   int ix = int(mod(tile.x, 1024.0));
   int iy = int(mod(tile.y, 1024.0));
   int idx = 0;
-  for (int k = 0; k < 10; k++) {
-    int x = (ix >> k) & 1;
-    int y = (iy >> k) & 1;
-    idx = (idx << 2) | (x | (y << 1));
-  }
+  // Unrolled with CONSTANT shift amounts. GLSL ES requires the shift amount
+  // of << and >> to be a constant expression; a loop variable is rejected by
+  // several drivers (notably iOS/Metal). Unrolling keeps the identical pattern.
+  idx = (idx << 2) | (((ix >> 0) & 1) | (((iy >> 0) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 1) & 1) | (((iy >> 1) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 2) & 1) | (((iy >> 2) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 3) & 1) | (((iy >> 3) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 4) & 1) | (((iy >> 4) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 5) & 1) | (((iy >> 5) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 6) & 1) | (((iy >> 6) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 7) & 1) | (((iy >> 7) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 8) & 1) | (((iy >> 8) & 1) << 1));
+  idx = (idx << 2) | (((ix >> 9) & 1) | (((iy >> 9) & 1) << 1));
   return idx % 6;
 }
 
@@ -112,9 +120,9 @@ export class Renderer {
     }
     this.gl = gl;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this._uniforms = {};
     this._initProgram();
     this._initGeometry();
-    this._uniforms = {};
     this.resize();
   }
 
