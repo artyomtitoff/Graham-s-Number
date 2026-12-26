@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - arena/f14fc8d0-graham-s-number
   workflow_dispatch:
 
 permissions:
